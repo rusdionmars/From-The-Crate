@@ -267,6 +267,8 @@ if (typeof RECORDS === "undefined" || !Array.isArray(RECORDS)) {
 /* Everything below runs the library. No need to edit. */
 const $ = id => document.getElementById(id);
 const stage = $("stage"), world = $("world");
+const CS = .82;   // crate view: sleeve size (1 = full size). Smaller leaves room for the picked album to rise above the stack.
+const GAP = .12;  // crate view: how much of each album shows in the stack (0.12 = top 12%). Raise it (e.g. 0.2) to see more of every cover.
 const SIZE = { "12": 12.375, "7": 7.25 };            // real sleeve sizes in inches
 const PALETTE = [["#e5312b","#ffc43d"],["#1636b8","#4aa3ff"],["#07123d","#e5312b"],["#ffc43d","#1636b8"],["#4aa3ff","#07123d"]];
 let view = "crate", fmt = "all", query = "", active = 0, list = [], U = 20, open = -1, caseKey = "";
@@ -356,7 +358,7 @@ function drawCase(crate, W12, sh) {
 }
 
 function layout() {
-  const crate = view === "crate", W12 = SIZE["12"] * U, n = list.length;
+  const crate = view === "crate", W12 = SIZE["12"] * U, n = list.length, Wc12 = W12 * (crate ? CS : 1);
   stage.className = "stage " + view;
   /* shelf metrics */
   const stageW = stage.clientWidth;
@@ -364,24 +366,24 @@ function layout() {
   const cell = (stageW - 48) / perRow, k = Math.min(1, cell * .8 / W12), Wk = W12 * k;
   const rows = Math.max(1, Math.ceil(n / perRow)), rowH = Wk * 1.08 + 30;
   const step = Math.max(8, Math.min(40, 560 / Math.max(n, 1)));
-  const rise = Math.max(3, Math.min(W12 * .085, W12 * .9 / Math.max(n - 1, 1)));
+  const rise = Math.max(3, Math.min(Wc12 * GAP, Wc12 * .9 / Math.max(n - 1, 1)));
   const sh = { Wc: perRow * cell + 60, rows, rowH, H: rows * rowH + 12, zb: 40 - Math.max(n - 1, 0) * step - 60 };
-  stage.style.height = (crate ? 30 + W12 * 1.62 + Math.max(n - 1, 0) * rise + 24 : sh.H + Wk * .55 + 80) + "px";
+  stage.style.height = (crate ? 30 + (Wc12 * 2 + Math.max(n - 1, 0) * rise + 10) * 1.1 + 40 : sh.H + Wk * .55 + 80) + "px";
   stage.style.perspectiveOrigin = crate ? "50% 30%" : "50% 42%";
   [$("caseBack"), world, $("caseFront")].forEach(e => e.style.bottom = (crate ? 30 : 40) + "px");
   const key = [view, n, Math.round(W12), rows, perRow, Math.round(cell)].join();
-  if (key !== caseKey) { caseKey = key; drawCase(crate, W12, sh); }
+  if (key !== caseKey) { caseKey = key; drawCase(crate, Wc12, sh); }
   [...world.querySelectorAll(".rec")].forEach((el, i) => {
-    const w = W(el._r) * (crate ? 1 : k), d = i - active, ad = Math.abs(d);
+    const w = W(el._r) * (crate ? CS : k), d = i - active, ad = Math.abs(d);
     el.style.width = el.style.height = w + "px";
     el.style.marginLeft = -w / 2 + "px";
     el.classList.toggle("active", d === 0);
     el.classList.toggle("open", i === open);
     let t;
     if (crate) {
-      /* one crate, records in order (first = front). The picked record pops straight up out of its own
-         slot, so everything in front of it stays visible and nothing leaves the crate. */
-      t = `translate3d(0,${-i * rise - (d === 0 ? w * .5 : 0)}px,${40 - i * step}px)`;
+      /* one crate, records in order (first = front). The picked record rises straight up, high enough to
+         clear the albums behind it, so those stay visible along with everything in front of it. */
+      t = `translate3d(0,${-i * rise - (d === 0 ? Wc12 + Math.min(n - 1 - i, 6) * rise + 10 : 0)}px,${40 - i * step}px)`;
     } else {
       const r = Math.floor(i / perRow), c = i % perRow;
       const x = (c - (perRow - 1) / 2) * cell, y = (rows - 1 - r) * rowH;
