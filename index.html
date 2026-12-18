@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rusdionmars · From the Crate</title>
-<meta name="description" content="Vinyl record collection. Flip through the crate and listen on Spotify.">
+<meta name="description" content="My vinyl record collection. Flip through the crate and listen on Spotify.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -21,6 +21,10 @@
     format   : "12" for 12-inch LP, or "7" for 7-inch single
     label    : record label (optional)
     notes    : your own note, e.g. "First pressing, blue vinyl" (optional)
+    tracks   : the songs on the album (optional). Type them like
+               ["Song one", "Song two", "Song three"]
+               Leave [] and, if the record has a Spotify link, a button shows
+               Spotify's own tracklist player instead.
     spotify  : paste the album link from Spotify
                (Spotify app > album > ... > Share > Copy link to album)
     cover    : LEAVE "" and the cover is fetched automatically from the
@@ -31,6 +35,7 @@
   ADD a record    : copy one whole { ... }, block, paste it, edit it.
   REMOVE a record : delete its { ... }, block.
   Keep the "" quotes and the commas exactly as they are.
+  An apostrophe inside quotes needs a backslash:  "Rusdi\'s Mix"
 
   PUT IT ON GITHUB PAGES
     1. Create a repository on GitHub (e.g. "vinyl").
@@ -49,7 +54,7 @@
 
 <style>
   :root {
-    --navy:#07123d; --royal:#1636b8; --sky:#4aa3ff; --gold:#ffc43d; --red:#e5312b;
+    --navy:#07123d; --royal:#1636b8; --sky:#4aa3ff; --gold:#ffc43d; --red:#e5312b; --accent:#ff4f5e;
     --text:#fff; --soft:rgba(255,255,255,.78);
     --card:rgba(6,18,72,.42); --line:rgba(255,255,255,.26);
     --u:20px; /* set by script: 1 inch on screen */
@@ -80,31 +85,37 @@
   .chip:focus-visible,.search:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
   /* ---------- 3D stage ---------- */
-  .stage{position:relative;max-width:1000px;margin:10px auto 0;height:calc(var(--u)*24 + 90px);perspective:1300px;perspective-origin:50% 30%;touch-action:pan-y;cursor:grab;user-select:none}
+  .stage{position:relative;max-width:1000px;margin:12px auto 0;perspective:1300px;perspective-origin:50% 30%;touch-action:pan-y;cursor:grab;user-select:none}
+  .stage.crate{height:calc(var(--u)*22 + 70px)}
+  .stage.shelf{cursor:default}
   .world{position:absolute;left:50%;bottom:0;width:0;height:0;transform-style:preserve-3d}
   #case{position:absolute;left:0;top:0;transform-style:preserve-3d}
-  .pane{position:absolute;backface-visibility:visible}
+  #caseBack,#caseFront{pointer-events:none}
+  .pane{position:absolute;backface-visibility:visible;pointer-events:none}
   .wood{background:repeating-linear-gradient(180deg,rgba(255,255,255,.06) 0 2px,transparent 2px 10px),linear-gradient(180deg,#1b3cb0,#0a1a5c);
-    border:2px solid rgba(255,196,61,.8);box-shadow:inset 0 0 24px rgba(0,0,0,.5)}
+    border:2px solid var(--accent);box-shadow:inset 0 0 24px rgba(0,0,0,.5)}
   .wood.back{background:repeating-linear-gradient(180deg,rgba(255,255,255,.04) 0 2px,transparent 2px 10px),#060f38}
   .floor{background:linear-gradient(#050c2b,#0a1650)}
-  .plank{background:linear-gradient(#2a50d0,#12298f);border:2px solid var(--gold)}
+  .plank{background:linear-gradient(#2a50d0,#12298f);border:2px solid var(--accent)}
   .slat{display:grid;place-items:center}
   .slat span{font:700 calc(var(--u)*1.5) "Bricolage Grotesque",sans-serif;letter-spacing:.04em;color:var(--gold);opacity:.9}
   .handle{position:absolute;left:30%;top:28%;width:40%;height:34%;border-radius:999px;background:#050c2b;box-shadow:inset 0 3px 8px rgba(0,0,0,.7)}
 
   .rec{position:absolute;bottom:0;transform-origin:50% 100%;transform-style:preserve-3d;cursor:pointer;
     transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .5s}
-  .face{position:absolute;inset:0;border-radius:2px;background-size:cover;background-position:center;
+  .face{backface-visibility:hidden;position:absolute;inset:0;border-radius:2px;background-size:cover;background-position:center;
     display:flex;align-items:flex-end;padding:calc(var(--u)*.8);overflow:hidden;
     box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.18)}
   .face::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22),rgba(255,255,255,0) 40%,rgba(0,0,0,.18))}
   .face span{position:relative;z-index:1;font:700 calc(var(--u)*.95)/1.1 "Bricolage Grotesque",sans-serif;text-shadow:0 2px 12px rgba(0,0,0,.5)}
   .face span small{display:block;margin-top:4px;font:500 .62em "Instrument Sans",sans-serif;opacity:.85}
+  .back{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;border-radius:2px;display:grid;place-items:center;text-align:center;padding:10%;
+    background:linear-gradient(160deg,#f1ece0,#c9c2b1);color:#2a2a2a;font:500 calc(var(--u)*.6) "Instrument Sans",sans-serif;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
   .face.loaded span{display:none}
   .side{position:absolute;top:0;left:100%;width:9px;height:100%;transform-origin:left;transform:rotateY(90deg);background:linear-gradient(90deg,#e9e4d8,#b9b3a4)}
   .disc{position:absolute;inset:3%;border-radius:50%;transform:translateZ(-4px);transition:transform .7s cubic-bezier(.2,.8,.2,1);
     background:radial-gradient(circle,var(--gold) 0 13%,#111 13.5% 15%,transparent 15.5%),repeating-radial-gradient(circle,#161616 0 2px,#0a0a0a 2px 4px)}
+  .rec:not(.active) .disc{visibility:hidden}
   .rec.open .disc{transform:translateZ(-4px) translateY(-50%)}
   .spot{position:absolute;left:50%;top:15%;transform:translateX(-50%);white-space:nowrap;text-decoration:none;
     background:var(--gold);color:var(--navy);font:700 calc(var(--u)*.72) "Bricolage Grotesque",sans-serif;
@@ -117,11 +128,18 @@
   .rec.active .face{box-shadow:0 0 0 2px var(--gold),0 20px 50px rgba(255,196,61,.35)}
 
   /* ---------- info panel ---------- */
-  .panel{max-width:620px;margin:26px auto 0;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:22px;
+  .panel{max-width:760px;margin:26px auto 0;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:22px;
     -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
   .info{min-width:0;flex:1 1 260px}
-  .info h2{font:700 1.5rem/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
-  .info .meta{margin-top:6px;color:var(--gold);font-weight:500;font-size:.95rem}
+  .info h2{font:700 clamp(1.7rem,4.5vw,2.4rem)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+  .info .artist{margin-top:6px;font:500 1.2rem "Instrument Sans",sans-serif;color:var(--gold)}
+  .info .meta{margin-top:10px;color:var(--soft);font-size:.82rem;letter-spacing:.01em}
+  .tracks{flex:1 1 100%;border-top:1px solid var(--line);padding-top:16px}
+  .tracks h3{font:700 .95rem "Bricolage Grotesque",sans-serif;margin-bottom:10px}
+  .tracks ol{columns:2 230px;column-gap:32px;padding-left:1.7em;color:var(--soft);font-size:.92rem;line-height:1.75}
+  .tracks ol li::marker{color:var(--gold)}
+  .tracks .none{color:var(--soft);font-size:.88rem;line-height:1.5}
+  .tracks iframe{width:100%;height:352px;border:0;border-radius:12px;display:block}
   .info .note{margin-top:8px;color:var(--soft);font-size:.9rem;line-height:1.45}
   .actions{display:flex;gap:8px;align-items:center}
   .btn{font:700 .95rem "Bricolage Grotesque",sans-serif;text-decoration:none;color:var(--navy);background:var(--gold);border:0;border-radius:999px;padding:11px 20px;cursor:pointer;transition:transform .2s}
@@ -149,12 +167,15 @@
   </header>
 
   <div class="stage crate" id="stage" aria-label="Record collection">
-    <div class="world" id="world"><div id="case"></div></div>
+    <div class="world" id="caseBack"></div>
+    <div class="world" id="world"></div>
+    <div class="world" id="caseFront"></div>
   </div>
 
   <section class="panel" id="panel" aria-live="polite">
     <div class="info">
       <h2 id="pTitle"></h2>
+      <p class="artist" id="pArtist"></p>
       <p class="meta" id="pMeta"></p>
       <p class="note" id="pNote"></p>
     </div>
@@ -164,12 +185,13 @@
       <button class="btn ghost" id="next" aria-label="Next record">&rsaquo;</button>
       <a class="btn" id="play" target="_blank" rel="noopener noreferrer">Play on Spotify</a>
     </div>
+    <div class="tracks" id="tracks"></div>
   </section>
 
 <script>
 /* =====================================================================
    YOUR COLLECTION  -  edit only this list
-   (The records below are samples. Replace them with yours.)
+   (Add, edit or remove records here.)
    ===================================================================== */
 const RECORDS = [
   {
@@ -179,6 +201,7 @@ const RECORDS = [
     format:  "12",                                       // "12" or "7"
     label:   "Sony Music",
     notes:   "Record Store Day pressing, red vinyl.",
+    tracks:  [],                                         // optional: ["Song one", "Song two"]. Leave [] to use Spotify's tracklist
     spotify: "https://open.spotify.com/album/4KPLIqzqXYLHsJywLa9uaL?si=J00VvHXLSXCHdpawq3EImg",  // PASTE Spotify album link
     cover:   ""                                          // leave "" for automatic cover
   },
@@ -189,6 +212,7 @@ const RECORDS = [
     format:  "12",
     label:   "Domino Records",
     notes:   "",
+    tracks:  [],
     spotify: "https://open.spotify.com/album/6q1ZuWCnYTQb7KhXHZo947?autoplay=true",
     cover:   ""
   },
@@ -199,6 +223,7 @@ const RECORDS = [
     format:  "12",
     label:   "EMI & Sabah Film Soundtracks",
     notes:   "",
+    tracks:  [],
     spotify: "https://open.spotify.com/album/2C8mbwh47ApFnBYwORG4wL?si=jzkCH13YQm2QTgJ6RmswLQ",
     cover:   ""
   },
@@ -209,6 +234,7 @@ const RECORDS = [
     format:  "12",
     label:   "",
     notes:   "",
+    tracks:  [],
     spotify: "https://open.spotify.com/album/2rCS6Xwx32V27pvgFzLzlT?si=a56MwO76QKmRt2FK67eAOQ",
     cover:   ""
   },
@@ -219,12 +245,23 @@ const RECORDS = [
     format:  "12",
     label:   "Atlantic Records",
     notes:   "",
+    tracks:  [],
     spotify: "https://open.spotify.com/album/44Ig8dzqOkvkGDzaUof9lK?autoplay=true",
     cover:   ""
   }
   // Add more records here. Copy a block, paste it, and put a comma between blocks.
 ];
 /* ===================== END OF YOUR COLLECTION ===================== */
+</script>
+<script>
+/* Safety check: if the list above has a typo (missing comma, quote or bracket,
+   or an apostrophe without a backslash), show a message instead of a blank page. */
+if (typeof RECORDS === "undefined" || !Array.isArray(RECORDS)) {
+  document.getElementById("pTitle").textContent = "Your RECORDS list has a typo";
+  document.getElementById("pNote").textContent = "Check for a missing comma, quote or bracket. An apostrophe inside quotes needs a backslash, like Rusdi\\'s. Press F12, open Console, and the first red line names the broken line.";
+  document.getElementById("play").style.display = "none";
+  throw new Error("RECORDS list is broken");
+}
 
 
 /* Everything below runs the library. No need to edit. */
@@ -266,7 +303,8 @@ function build() {
     const el = document.createElement("div");
     el.className = "rec";
     const [a, b] = PALETTE[(r.title.length + i) % PALETTE.length];
-    el.innerHTML = '<div class="disc"><a class="spot" target="_blank" rel="noopener noreferrer">&#9654; Listen on Spotify</a></div><div class="face"><span></span></div><div class="side"></div>';
+    el.innerHTML = '<div class="disc"><a class="spot" target="_blank" rel="noopener noreferrer">&#9654; Listen on Spotify</a></div><div class="face"><span></span></div><div class="back"></div><div class="side"></div>';
+    el.querySelector(".back").textContent = r.title + " · " + r.artist;
     const sp = el.querySelector(".spot");
     if (r.spotify && !/PASTE/.test(r.spotify)) sp.href = r.spotify; else sp.remove();
     const face = el.querySelector(".face");
@@ -285,57 +323,71 @@ function build() {
 }
 
 /* Builds the physical crate or shelf out of 3D panels (centre-based: x, y up, z) */
+let host;
 function pane(cls, w, h, x, y, z, rx, ry, html) {
   const p = document.createElement("div");
   p.className = "pane " + cls;
   p.style.cssText = `width:${w}px;height:${h}px;left:${-w/2}px;top:${-h/2}px;transform:translate3d(${x}px,${-y}px,${z}px) rotateX(${rx||0}deg) rotateY(${ry||0}deg)`;
   if (html) p.innerHTML = html;
-  $("case").appendChild(p);
+  host.appendChild(p);
 }
-function drawCase(crate, W12, half) {
-  $("case").innerHTML = "";
+function drawCase(crate, W12, sh) {
+  $("caseBack").innerHTML = ""; $("caseFront").innerHTML = ""; host = $("caseBack");
   if (crate) {
-    const Wc = W12 * 1.12, H = W12 * .27, zb = -380, zf = 110, D = zf - zb, zc = (zb + zf) / 2;
+    const Wc = W12 * 1.12, H = W12 * .27, zb = sh.zb, zf = 110, D = zf - zb, zc = (zb + zf) / 2;
     pane("wood back", Wc, H, 0, H / 2, zb);
     pane("wood", D, H, -Wc / 2, H / 2, zc, 0, 90, '<i class="handle"></i>');
     pane("wood", D, H, Wc / 2, H / 2, zc, 0, 90, '<i class="handle"></i>');
     pane("floor", Wc, D, 0, 0, zc, 90);
-    pane("wood slat", Wc, H * .46, 0, H * .77, zf, 0, 0, "<span>browse</span>")
+    host = $("caseFront");
+    pane("wood slat", Wc, H * .46, 0, H * .77, zf, 0, 0, "<span>browse</span>");
   } else {
-    const Wc = half * 2 + 24, H = W12 * 1.62, zb = -190, zf = 130, D = zf - zb, zc = (zb + zf) / 2;
+    /* record-shop display shelf: several tiers, records side by side */
+    const Wc = sh.Wc, H = sh.H, zb = -120, zf = 100, D = zf - zb, zc = (zb + zf) / 2;
     pane("wood back", Wc, H, 0, H / 2, zb);
     pane("wood", D, H, -Wc / 2, H / 2, zc, 0, 90);
     pane("wood", D, H, Wc / 2, H / 2, zc, 0, 90);
-    pane("plank", Wc + 28, D, 0, 0, zc, 90);
-    pane("plank", Wc + 28, 22, 0, -11, zf);
+    for (let r = 0; r < sh.rows; r++) {
+      const y = r * sh.rowH;
+      pane("plank", Wc + 28, D, 0, y, zc, 90);
+      pane("plank", Wc + 28, 18, 0, y - 9, zf);
+    }
   }
 }
 
 function layout() {
+  const crate = view === "crate", W12 = SIZE["12"] * U, n = list.length;
   stage.className = "stage " + view;
-  const crate = view === "crate", W12 = SIZE["12"] * U;
-  const half = Math.min(stage.clientWidth / 2 - 8, W12 * 2);
-  const gap = Math.max(10, (half - W12 * .62) / 3);
-  world.style.bottom = (crate ? 30 : 40) + "px";
-  const key = [view, Math.round(W12), Math.round(half)].join();
-  if (key !== caseKey) { caseKey = key; drawCase(crate, W12, half); }
+  /* shelf metrics */
+  const stageW = stage.clientWidth;
+  const perRow = stageW < 560 ? 2 : stageW < 820 ? 3 : 4;
+  const cell = (stageW - 48) / perRow, k = Math.min(1, cell * .8 / W12), Wk = W12 * k;
+  const rows = Math.max(1, Math.ceil(n / perRow)), rowH = Wk * 1.08 + 30;
+  const step = Math.max(8, Math.min(40, 560 / Math.max(n, 1)));
+  const rise = Math.max(3, Math.min(W12 * .085, W12 * .9 / Math.max(n - 1, 1)));
+  const sh = { Wc: perRow * cell + 60, rows, rowH, H: rows * rowH + 12, zb: 40 - Math.max(n - 1, 0) * step - 60 };
+  stage.style.height = (crate ? 30 + W12 * 1.62 + Math.max(n - 1, 0) * rise + 24 : sh.H + Wk * .55 + 80) + "px";
+  stage.style.perspectiveOrigin = crate ? "50% 30%" : "50% 42%";
+  [$("caseBack"), world, $("caseFront")].forEach(e => e.style.bottom = (crate ? 30 : 40) + "px");
+  const key = [view, n, Math.round(W12), rows, perRow, Math.round(cell)].join();
+  if (key !== caseKey) { caseKey = key; drawCase(crate, W12, sh); }
   [...world.querySelectorAll(".rec")].forEach((el, i) => {
-    const w = W(el._r), d = i - active, ad = Math.abs(d), s = Math.sign(d);
+    const w = W(el._r) * (crate ? 1 : k), d = i - active, ad = Math.abs(d);
     el.style.width = el.style.height = w + "px";
     el.style.marginLeft = -w / 2 + "px";
     el.classList.toggle("active", d === 0);
-    el.classList.toggle("open", d === 0 && i === open);
-    let t, o = 1;
+    el.classList.toggle("open", i === open);
+    let t;
     if (crate) {
-      if (d === 0) t = `translate3d(0,${-w * .03}px,70px)`;
-      else if (d > 0) { t = `translate3d(0,${-d * w * .03}px,${-d * 55}px)`; o = ad > 6 ? 0 : 1; }
-      else { t = `translate3d(0,${-w * .06}px,${130 + ad * 6}px) rotateX(-80deg)`; o = Math.max(0, 1 - ad * .6); }
+      /* one crate, records in order (first = front). The picked record pops straight up out of its own
+         slot, so everything in front of it stays visible and nothing leaves the crate. */
+      t = `translate3d(0,${-i * rise - (d === 0 ? w * .5 : 0)}px,${40 - i * step}px)`;
     } else {
-      const x = d === 0 ? 0 : s * (W12 * .5 + (ad - 1) * gap);
-      t = `translate3d(${x}px,0,${d === 0 ? 90 : -ad * 40}px) rotateY(${d === 0 ? 0 : -s * 58}deg)`;
-      o = ad > 3 ? 0 : 1;
+      const r = Math.floor(i / perRow), c = i % perRow;
+      const x = (c - (perRow - 1) / 2) * cell, y = (rows - 1 - r) * rowH;
+      t = d === 0 ? `translate3d(${x}px,${-y - 6}px,70px)` : `translate3d(${x}px,${-y}px,0)`;
     }
-    el.style.transform = t; el.style.opacity = o; el.style.pointerEvents = o < .2 ? "none" : "auto";
+    el.style.transform = t; el.style.opacity = 1; el.style.pointerEvents = "auto";
     el.style.zIndex = 100 - ad;
   });
   panel();
@@ -345,12 +397,47 @@ function panel() {
   const r = list[active];
   $("count").textContent = list.length ? `${active + 1} / ${list.length}` : "0 / 0";
   $("pTitle").textContent = r ? r.title : "Nothing here yet";
-  $("pMeta").textContent = r ? [r.artist, r.year, r.format + '" ' + (r.format === "7" ? "single" : "LP"), r.label].filter(Boolean).join("  ·  ") : "";
+  $("pArtist").textContent = r ? r.artist : "";
+  $("pMeta").textContent = r ? [r.year, r.format + '" ' + (r.format === "7" ? "single" : "LP"), r.label].filter(Boolean).join("  ·  ") : "";
   $("pNote").textContent = r ? (r.notes || "") : "Try another search or format.";
   const p = $("play");
   const ok = r && r.spotify && !/PASTE/.test(r.spotify);
   p.style.display = ok ? "" : "none";
   if (ok) p.href = r.spotify;
+  tracklist(r);
+}
+
+/* Songs: your typed list wins; otherwise Spotify's own player (it lists the tracks) */
+function tracklist(r) {
+  const box = $("tracks");
+  if (box._r === r) return;                     // same record: don't reset the player
+  box._r = r; box.innerHTML = "";
+  if (!r) return;
+  const h = document.createElement("h3"); h.textContent = "Tracklist"; box.appendChild(h);
+  if (Array.isArray(r.tracks) && r.tracks.length) {
+    const ol = document.createElement("ol");
+    r.tracks.forEach(t => { const li = document.createElement("li"); li.textContent = t; ol.appendChild(li); });
+    box.appendChild(ol);
+    return;
+  }
+  const id = (r.spotify && !/PASTE/.test(r.spotify) && (r.spotify.match(/album\/([A-Za-z0-9]+)/) || [])[1]);
+  if (id) {
+    const b = document.createElement("button");
+    b.className = "btn ghost"; b.textContent = "Show tracklist from Spotify";
+    b.onclick = () => {
+      b.remove();
+      const f = document.createElement("iframe");
+      f.src = "https://open.spotify.com/embed/album/" + id + "?utm_source=generator&theme=0";
+      f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+      f.loading = "lazy"; f.title = "Spotify tracklist for " + r.title;
+      box.appendChild(f);
+    };
+    box.appendChild(b);
+  } else {
+    const n = document.createElement("p"); n.className = "none";
+    n.textContent = "No tracklist yet. Add  tracks: [\"Song one\", \"Song two\"]  to this record in the code.";
+    box.appendChild(n);
+  }
 }
 
 function go(i) { if (!list.length) return; active = Math.max(0, Math.min(list.length - 1, i)); open = -1; layout(); }
@@ -370,6 +457,7 @@ addEventListener("keydown", e => {
 });
 let wheelLock = 0;
 stage.addEventListener("wheel", e => {
+  if (view !== "crate") return;
   e.preventDefault();
   if (Date.now() - wheelLock < 140) return; wheelLock = Date.now();
   go(active + (e.deltaY + e.deltaX > 0 ? 1 : -1));
@@ -379,7 +467,7 @@ stage.addEventListener("wheel", e => {
 let sx = 0, sy = 0, dragging = false, moved = false;
 stage.addEventListener("pointerdown", e => { dragging = true; moved = false; sx = e.clientX; sy = e.clientY; });
 addEventListener("pointermove", e => {
-  if (!dragging) return;
+  if (!dragging || view !== "crate") return;
   const dx = e.clientX - sx;
   if (Math.abs(dx) > 50) { moved = true; go(active + (dx < 0 ? 1 : -1)); sx = e.clientX; }
 });
