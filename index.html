@@ -38,10 +38,10 @@
   An apostrophe inside quotes needs a backslash:  "Rusdi\'s Mix"
 
   PUT IT ON GITHUB PAGES
-    1. Create a repository on GitHub (e.g. "vinyl").
-    2. Upload this file and rename it to  index.html
-    3. Settings > Pages > Source: "Deploy from a branch" > main > Save.
-    4. Your library is live at  https://YOUR-USERNAME.github.io/vinyl/
+1. Create a repository on GitHub (e.g. "vinyl").
+2. Upload this file and rename it to  index.html
+3. Settings > Pages > Source: "Deploy from a branch" > main > Save.
+4. Your library is live at  https://YOUR-USERNAME.github.io/vinyl/
     To update the collection later, edit index.html on GitHub (pencil icon),
     change the list, and commit.
 
@@ -61,7 +61,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{background:var(--navy)}
-  body{min-height:100vh;font-family:"Instrument Sans",system-ui,sans-serif;color:var(--text);padding:28px 20px 36px;overflow-x:hidden}
+  body{min-height:100vh;font-family:"Instrument Sans",system-ui,sans-serif;color:var(--text);padding:24px 20px 36px;overflow-x:hidden}
 
   body::before{content:"";position:fixed;inset:0;z-index:-2;background:
     radial-gradient(75% 42% at 50% 112%,#e5312b 0%,rgba(229,49,43,.55) 38%,rgba(229,49,43,0) 100%),
@@ -73,7 +73,7 @@
 
   header{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
   h1{font:700 clamp(2rem,6vw,3rem)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;text-shadow:0 2px 24px rgba(7,18,61,.45)}
-  .sub{margin-top:8px;color:var(--gold);font-weight:500}
+  .sub{margin-top:6px;color:var(--gold);font-weight:500}
 
   .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .chip,.search{font:500 .9rem "Instrument Sans",sans-serif;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -85,14 +85,14 @@
   .chip:focus-visible,.search:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
   /* ---------- page layout: crate/shelf on the left, description on the right ---------- */
-  .layout{max-width:1240px;margin:12px auto 0;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
+  .layout{max-width:1240px;margin:4px auto 0;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
   .layout .stage{margin:0;max-width:none}
-  .layout .panel{margin:0;max-width:none;position:sticky;top:20px}
-  @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.layout .panel{position:static}}
+  .layout .panel{margin:12px 0 0;max-width:none;position:sticky;top:20px}
+  @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.layout .panel{position:static;margin-top:0}}
 
   /* ---------- 3D stage ---------- */
-  .stage{position:relative;max-width:1000px;margin:12px auto 0;perspective:1300px;perspective-origin:50% 30%;touch-action:pan-y;cursor:grab;user-select:none}
-  .stage.crate{height:calc(var(--u)*22 + 70px)}
+  .stage{position:relative;max-width:1000px;margin:0 auto;perspective:1300px;perspective-origin:50% 34%;touch-action:pan-y;cursor:grab;user-select:none}
+  .stage.crate{height:calc(var(--u)*19 + 40px)}
   .stage.shelf{cursor:default}
   .world{position:absolute;left:50%;bottom:0;width:0;height:0;transform-style:preserve-3d}
   #case{position:absolute;left:0;top:0;transform-style:preserve-3d}
@@ -297,7 +297,7 @@ const RECORDS = [
     format:  "12",
     label:   "WEA Records",
     notes:   "",
-    tracks:  [],
+    tracks:  ["Senja Di Kuala Lumpur","Seandainya Aku Ini Raja","Mira","Setulus Cinta","Berdisko","Lahirnya Seorang Seniman","Din Teksi","Titiwangsa","Sepuluh Budak Hitam","Hey! (Dengarkanlah Bisikan Hatiku)"],
     spotify: "https://www.discogs.com/master/1862601-Broery-Marantika-Senja-Di-Kuala-Lumpur?srsltid=AY6E9607Gi0g_YQ-GLve12HGFsMSJNuShV89DlrBFPfZLZqMwrufx05T",
     cover:   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQD13Roay_P83i-i1Tarf1HWnxeFNb1pw78qyxMdTJkoQ&s=10"
   },
@@ -352,20 +352,20 @@ const RECORDS = [
     format:  "12",
     label:   "UAR",
     notes:   "",
-    tracks:  [],
+    tracks:  ["Rasa Sayang / Burung Kakak Tua / Kerektek² / Kemayoran","Kr. Exodus","Tiga Tangkai Bunga","Kenang Daku Dalam Doamu","Dimasa Aku Kesepian","Kumbang Durjana","Selamat Tinggal Bungaku","Dimana Kasek Ku","Dendamg Pulau Menghijau","Sri Mersing","(Abang) Beban Ku","Chinta Abadi"],
     spotify: "https://www.discogs.com/release/27979587-A-Pancharagam-Kemunchak-Keronchong-Suara-Timor?srsltid=AY6E963uQKBB3ZiyChZdwY5fdRcAoBoUTjiBkQqx5YR7yf5AlZ8Pm2xE",
-    cover:   "https://www.discogs.com/release/27979587-A-Pancharagam-Kemunchak-Keronchong-Suara-Timor/image/SW1hZ2U6OTg5OTA4MjA="
+    cover:   "https://i.discogs.com/srzy-9HTKrnyR58M2F5PDl0SUApjbqZvvUy8ynILZnk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3OTc5/NTg3LTE2OTIwOTg2/MjctNTc3NC5qcGVn.jpeg"
   },
 
     {
-    title:   "Dire Straits",
-    artist:  "Dire Straits",
-    year:    1978,
+    title:   "The Dark Side of the Moon",
+    artist:  "Pink Floyd",
+    year:    1973,
     format:  "12",
-    label:   "",
+    label:   "Capitol Records",
     notes:   "",
     tracks:  [],
-    spotify: "https://open.spotify.com/album/2rCS6Xwx32V27pvgFzLzlT?si=a56MwO76QKmRt2FK67eAOQ",
+    spotify: "https://open.spotify.com/album/4LH4d3cOWNNsVw41Gqt2kv?autoplay=true",
     cover:   ""
   },
     {
@@ -391,18 +391,7 @@ const RECORDS = [
     spotify: "https://open.spotify.com/album/0ETFjACtuP2ADo6LFhL6HN?autoplay=true",
     cover:   ""
   },
-    {
-    title:   "Echoes of Offenbach",
-    artist:  "Rias Symphony Orchestra",
-    year:    1956,
-    format:  "12",
-    label:   "",
-    notes:   "",
-    tracks:  [],
-    spotify: "https://www.discogs.com/release/10789643-Rias-Symphony-Orchestra-Echoes-Of-Offenbach?srsltid=AY6E960Me9pgtomGM4av1t9ygoM4hJ71bCY-j8we-Fz2o_fPWxqfp9M5",
-    cover:   "https://www.discogs.com/release/10789643-Rias-Symphony-Orchestra-Echoes-Of-Offenbach/image/SW1hZ2U6MzAyMTgxOTc="
-  },
-    {
+      {
     title:   "Joplin In Concert",
     artist:  "Janis Joplin",
     year:    1972,
@@ -412,6 +401,139 @@ const RECORDS = [
     tracks:  [],
     spotify: "https://open.spotify.com/album/2wb0OEOLPIiEtsqq2tgCk5?autoplay=true",
     cover:   ""
+  },
+      {
+    title:   "Grace",
+    artist:  "Jeff Buckley",
+    year:    1994,
+    format:  "12",
+    label:   "Columbia Records",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/7yQtjAjhtNi76KRu05XWFS?autoplay=true",
+    cover:   ""
+  },
+      {
+    title:   "Inside Out",
+    artist:  "Chick Corea Elektric Band",
+    year:    1990,
+    format:  "12",
+    label:   "GRP",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/4CBALlBe0aB7NzS3UJTWKF?autoplay=true",
+    cover:   ""
+  },
+      {
+    title:   "Different Class",
+    artist:  "Pulp",
+    year:    1995,
+    format:  "12",
+    label:   "Island Records",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/3ly9T2L4pqTZijFgQssd3x?autoplay=true",
+    cover:   ""
+  },
+      {
+    title:   "Tuhan",
+    artist:  "Broery Pesulima",
+    year:    1976,
+    format:  "12",
+    label:   "Life Records",
+    notes:   "",
+    tracks:  ["Tuhan","Bulan Merah","Senja Jatuh Di Bandung Utara","Jatuh Cinta","Melati Putih","Cinta","Nelayan Tua","Sekejap Dibuai Cinta","Balada Seorang Biduan","Senja Kelabu","Bunga Flamboyant"],
+    spotify: "https://www.discogs.com/release/21936835-Broery-Pesulima-Tuhan?srsltid=AY6E9619IahQopMdgEDy8y8HLyuv9bOvR8KWwBW6sXsYWtHmLgNofkHS",
+    cover:   "https://i.discogs.com/dOL6XxzOtp_s_IhSIf5zDTW-LbAGIKHTa5Cp3rRVIFI/rs:fit/g:sm/q:90/h:550/w:558/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxOTM2/ODM1LTE2NDM0NDc0/NzEtNjA5Ni5wbmc.jpeg"
+  },
+      {
+    title:   "Pop Indonesia Vol. 1",
+    artist:  "Diana Nasution",
+    year:    1978,
+    format:  "12",
+    label:   "Life Records",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/6Sqo2qHK5btuzbGKPduPoY",
+    cover:   ""
+  },
+        {
+    title:   "Oh Malaya",
+    artist:  "Anneke Gronloh",
+    year:    2022,
+    format:  "12",
+    label:   "Sepia Records",
+    notes:   "",
+    tracks:  ["Oh Malaya","Boeroeng Kaka","Paradiso","Rambut Itam Matanja Galak","Asmara","Tjerewerewe","Gema Rembulan","Bengawan Solo","O Ina Ni Keke","Mario","Pulau Pinang","O, O, O Papa Dja","Buka Pintu","Nina Bobo"],
+    spotify: "https://www.discogs.com/release/22817687-Anneke-Gr%C3%B6nloh-Oh-Malaya/image/SW1hZ2U6NzYzNTc3ODQ=?srsltid=AY6E960UIn1cI8HWfPUOAX_2ExgWWXcChLA-VwH49UwGd4Lk76hOxFsB",
+    cover:   "https://i.discogs.com/Pz344pz9II2xS89noqi_HRupPnfng11W-pYVDr_aTwg/rs:fit/g:sm/q:90/h:600/w:593/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyODE3/Njg3LTE2NDk1MjY0/OTUtNDY1Ni5qcGVn.jpeg"
+  },
+        {
+    title:   "Siapa Dia Sebelum Daku",
+    artist:  "Roy & Fran (Royston Sta Maria & Francissca Peter",
+    year:    1982,
+    format:  "12",
+    label:   "EMI",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/6Xf7fK8rzkhxAnSZ2pbXIQ?autoplay=true",
+    cover:   "https://upload.wikimedia.org/wikipedia/ms/a/ac/SiapaDiaSebelumDaku.jpg?utm_source=ms.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled"
+  },
+        {
+    title:   "Fatwa Pujangga",
+    artist:  "Andre Goh",
+    year:    1973,
+    format:  "12",
+    label:   "Gunung Tahan",
+    notes:   "",
+    tracks:  ["Fatwa Pujangga","Sri Mersing","Tudong Periok","Dikirim Jangan Dipesan Jangan"],
+    spotify: "https://www.discogs.com/release/7340478-Andre-Goh-Fatwa-Pujangga?srsltid=AY6E961bllil1AmQew7H58WXiNsuYJIzoA41QxirYNUNyhyrUUgXeg36",
+    cover:   "https://dkg-ik.b-cdn.net/tr:w-640,h-640,cm-pad_resize,bg-blurred,t-true,f-webp,q-70/https%3A%2F%2Fdkg-ytimg.b-cdn.net%2FxLI8rTmOAe8%2Fhqdefault.jpg"
+  },
+        {
+    title:   "Classic Rock - Rhapsody in Black",
+    artist:  "London Symphony Orchestra",
+    year:    1979,
+    format:  "12",
+    label:   "K-Tel",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/2hdmpHnDP9dQhrZNqdmN7t",
+    cover:   ""
+  },
+        {
+    title:   "Desiderata",
+    artist:  "Les Crane",
+    year:    1971,
+    format:  "12",
+    label:   "Warner Bros.",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/243DiQm4D8A679lJl6IQfk?autoplay=true",
+    cover:   ""
+  },
+  
+      {
+    title:   "Rahsia Hati",
+    artist:  "Sharifah Aini",
+    year:    1982,
+    format:  "12",
+    label:   "EMI",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/track/39CVmJmhiQzUTQElRkucBG?autoplay=true",
+    cover:   ""
+  },
+    {
+    title:   "Echoes of Offenbach",
+    artist:  "Rias Symphony Orchestra",
+    year:    1956,
+    format:  "12",
+    label:   "",
+    notes:   "",
+    tracks:  ["Barbe-Bleue","Le Pont Des Soupirs","la Fille Du Tambour Mjor","Madame Favart","la Roi Carotte","Le Grande Duchesse de Gerolstein","Le Grande Duchesse de Gerolstein","Barbe Bleue","Ia Fille Du Tambour Major","Vert-Vert","la Via Parisienne"],
+    spotify: "https://www.discogs.com/release/10789643-Rias-Symphony-Orchestra-Echoes-Of-Offenbach?srsltid=AY6E960Me9pgtomGM4av1t9ygoM4hJ71bCY-j8we-Fz2o_fPWxqfp9M5",
+    cover:   "https://i.discogs.com/4WJLr-sP8PK0b6bSwG1nsXZMLBaver5aJWRsR36FXCk/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNzg5/NjQzLTE1MDQ4MzA1/MzctNzI4Mi5qcGVn.jpeg"
   },
   {
     title:   "And I Love You So",
@@ -543,9 +665,10 @@ function layout() {
   const step = Math.max(8, Math.min(40, 560 / Math.max(n, 1)));
   const rise = Math.max(3, Math.min(Wc12 * GAP, Wc12 * .9 / Math.max(n - 1, 1)));
   const sh = { Wc: perRow * cell + 60, rows, rowH, H: rows * rowH + 12, zb: 40 - Math.max(n - 1, 0) * step - 60 };
-  stage.style.height = (crate ? 30 + (Wc12 * 2 + Math.max(n - 1, 0) * rise + 10) * 1.1 + 40 : sh.H + Wk * .55 + 80) + "px";
-  stage.style.perspectiveOrigin = crate ? "50% 30%" : "50% 42%";
-  [$("caseBack"), world, $("caseFront")].forEach(e => e.style.bottom = (crate ? 30 : 40) + "px");
+  /* Adjusted crate stage height to reduce excess whitespace below the header while leaving space for the lifted vinyl */
+  stage.style.height = (crate ? 20 + (Wc12 * 1.78 + Math.max(n - 1, 0) * rise + 10) * 1.02 + 24 : sh.H + Wk * .55 + 60) + "px";
+  stage.style.perspectiveOrigin = crate ? "50% 34%" : "50% 42%";
+  [$("caseBack"), world, $("caseFront")].forEach(e => e.style.bottom = (crate ? 20 : 30) + "px");
   const key = [view, n, Math.round(W12), rows, perRow, Math.round(cell)].join();
   if (key !== caseKey) { caseKey = key; drawCase(crate, Wc12, sh); }
   [...world.querySelectorAll(".rec")].forEach((el, i) => {
