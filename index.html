@@ -71,7 +71,7 @@
   body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.1 -.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 
-  header{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+  header{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
   h1{font:700 clamp(2rem,6vw,3rem)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;text-shadow:0 2px 24px rgba(7,18,61,.45)}
   .sub{margin-top:8px;color:var(--gold);font-weight:500}
 
@@ -83,6 +83,12 @@
   .search{width:150px;outline:none}
   .search::placeholder{color:var(--soft)}
   .chip:focus-visible,.search:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  /* ---------- page layout: crate/shelf on the left, description on the right ---------- */
+  .layout{max-width:1240px;margin:12px auto 0;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
+  .layout .stage{margin:0;max-width:none}
+  .layout .panel{margin:0;max-width:none;position:sticky;top:20px}
+  @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.layout .panel{position:static}}
 
   /* ---------- 3D stage ---------- */
   .stage{position:relative;max-width:1000px;margin:12px auto 0;perspective:1300px;perspective-origin:50% 30%;touch-action:pan-y;cursor:grab;user-select:none}
@@ -166,6 +172,7 @@
     </div>
   </header>
 
+  <div class="layout">
   <div class="stage crate" id="stage" aria-label="Record collection">
     <div class="world" id="caseBack"></div>
     <div class="world" id="world"></div>
@@ -187,6 +194,7 @@
     </div>
     <div class="tracks" id="tracks"></div>
   </section>
+  </div>
 
 <script>
 /* =====================================================================
@@ -238,8 +246,8 @@ const RECORDS = [
     spotify: "https://open.spotify.com/album/2rCS6Xwx32V27pvgFzLzlT?si=a56MwO76QKmRt2FK67eAOQ",
     cover:   ""
   },
-  {
-    title:   "Untitled (Led Zeppelin IV)",
+    {
+    title:   "Led Zeppelin IV",
     artist:  "Led Zeppelin",
     year:    1971,
     format:  "12",
@@ -247,6 +255,173 @@ const RECORDS = [
     notes:   "",
     tracks:  [],
     spotify: "https://open.spotify.com/album/44Ig8dzqOkvkGDzaUof9lK?autoplay=true",
+    cover:   ""
+  },
+    {
+    title:   "Jazz Dari Angkasapuri",
+    artist:  "Johari Salleh",
+    year:    2026,
+    format:  "12",
+    label:   "Audible Beauty Records",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/6Z194q84HGf4ET4HcU408i?autoplay=true",
+    cover:   ""
+  },
+    {
+    title:   "The New Abnormal",
+    artist:  "The Strokes",
+    year:    2020,
+    format:  "12",
+    label:   "Cult & RCA Records",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/2xkZV2Hl1Omi8rk2D7t5lN?autoplay=true",
+    cover:   ""
+  },
+    {
+    title:   "Chronicle",
+    artist:  "Creedence Clearwater Revival",
+    year:    1976,
+    format:  "12",
+    label:   "",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/03GKkfyog7hnllilFS3jIV?autoplay=true",
+    cover:   ""
+  },
+    {
+    title:   "Senja Di Kuala Lumpur",
+    artist:  "Broery Marantika",
+    year:    1980,
+    format:  "12",
+    label:   "WEA Records",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://www.discogs.com/master/1862601-Broery-Marantika-Senja-Di-Kuala-Lumpur?srsltid=AY6E9607Gi0g_YQ-GLve12HGFsMSJNuShV89DlrBFPfZLZqMwrufx05T",
+    cover:   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQD13Roay_P83i-i1Tarf1HWnxeFNb1pw78qyxMdTJkoQ&s=10"
+  },
+    {
+    title:   "Other Voices",
+    artist:  "Erroll Garner",
+    year:    1957,
+    format:  "12",
+    label:   "Columbia Records",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/0UwMdl5txaAi6i1cvgySYo",
+    cover:   ""
+  },
+    {
+    title:   "Thee Sacred Souls",
+    artist:  "Thee Sacred Souls",
+    year:    2022,
+    format:  "12",
+    label:   "Daptone Records",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/6ofJrAZaaX0iWTXYXObUxE",
+    cover:   ""
+  },
+    {
+    title:   "Foreigner",
+    artist:  "Foreigner",
+    year:    1977,
+    format:  "12",
+    label:   "Atlantic",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/1OU7zJvUfgxxPHgkTClt1M?autoplay=true",
+    cover:   ""
+  },
+    {
+    title:   "The Queen Is Dead",
+    artist:  "The Smiths",
+    year:    1986,
+    format:  "12",
+    label:   "Rough Trade Records",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/5Y0p2XCgRRIjna91aQE8q7?autoplay=true",
+    cover:   ""
+  },
+    {
+    title:   "Keronchong Suara Timur",
+    artist:  "A. Pancharagam Kemunchak",
+    year:    1971,
+    format:  "12",
+    label:   "UAR",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://www.discogs.com/release/27979587-A-Pancharagam-Kemunchak-Keronchong-Suara-Timor?srsltid=AY6E963uQKBB3ZiyChZdwY5fdRcAoBoUTjiBkQqx5YR7yf5AlZ8Pm2xE",
+    cover:   "https://www.discogs.com/release/27979587-A-Pancharagam-Kemunchak-Keronchong-Suara-Timor/image/SW1hZ2U6OTg5OTA4MjA="
+  },
+
+    {
+    title:   "Dire Straits",
+    artist:  "Dire Straits",
+    year:    1978,
+    format:  "12",
+    label:   "",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/2rCS6Xwx32V27pvgFzLzlT?si=a56MwO76QKmRt2FK67eAOQ",
+    cover:   ""
+  },
+    {
+    title:   "The Baby Huey Story: The Living Legend",
+    artist:  "Baby Huey",
+    year:    1971,
+    format:  "12",
+    label:   "Curtom Records",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/2lTfjZPS0xFQE3cbGZf92T?autoplay=true",
+    cover:   ""
+  },
+
+    {
+    title:   "Abbey Road",
+    artist:  "The Beatles",
+    year:    1969,
+    format:  "12",
+    label:   "Apple Records",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/0ETFjACtuP2ADo6LFhL6HN?autoplay=true",
+    cover:   ""
+  },
+    {
+    title:   "Echoes of Offenbach",
+    artist:  "Rias Symphony Orchestra",
+    year:    1956,
+    format:  "12",
+    label:   "",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://www.discogs.com/release/10789643-Rias-Symphony-Orchestra-Echoes-Of-Offenbach?srsltid=AY6E960Me9pgtomGM4av1t9ygoM4hJ71bCY-j8we-Fz2o_fPWxqfp9M5",
+    cover:   "https://www.discogs.com/release/10789643-Rias-Symphony-Orchestra-Echoes-Of-Offenbach/image/SW1hZ2U6MzAyMTgxOTc="
+  },
+    {
+    title:   "Joplin In Concert",
+    artist:  "Janis Joplin",
+    year:    1972,
+    format:  "12",
+    label:   "Columbia Records",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/2wb0OEOLPIiEtsqq2tgCk5?autoplay=true",
+    cover:   ""
+  },
+  {
+    title:   "And I Love You So",
+    artist:  "Perry Como",
+    year:    1973,
+    format:  "12",
+    label:   "RCA Records",
+    notes:   "",
+    tracks:  [],
+    spotify: "https://open.spotify.com/album/0Ssz8GLkCEpN0fRYbAviVK?autoplay=true",
     cover:   ""
   }
   // Add more records here. Copy a block, paste it, and put a comma between blocks.
@@ -342,7 +517,7 @@ function drawCase(crate, W12, sh) {
     pane("wood", D, H, Wc / 2, H / 2, zc, 0, 90, '<i class="handle"></i>');
     pane("floor", Wc, D, 0, 0, zc, 90);
     host = $("caseFront");
-    pane("wood slat", Wc, H * .46, 0, H * .77, zf, 0, 0, "<span>browse</span>");
+    pane("wood slat", Wc, H * .46, 0, H * .77, zf, 0, 0, "<span></span>");
   } else {
     /* record-shop display shelf: several tiers, records side by side */
     const Wc = sh.Wc, H = sh.H, zb = -120, zf = 100, D = zf - zb, zc = (zb + zf) / 2;
